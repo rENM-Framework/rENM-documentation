@@ -6,11 +6,11 @@ For package-level detail (what changed inside a single package and why), see tha
 
 ---
 
-## v0.1.0 — 2026 (bioRxiv preprint; submitted to PLOS One, review in progress)
+## v0.1.0 — 2026 (bioRxiv preprint)
 
 Initial public release. Described in:
 
-- Schnase, John L., Mark L. Carroll, Paul M. Montesano, and Virginia A. Seamster. "The rENM Framework: A Modular System for Reconstructing and Analyzing Long-Term Ecological Niche Dynamics." Preprint, bioRxiv, August 7, 2026. <https://doi.org/10.64898/2026.08.06.741224>. Submitted to PLOS One; review in progress.
+- Schnase, John L., Mark L. Carroll, Paul M. Montesano, and Virginia A. Seamster. "The rENM Framework: A Modular System for Reconstructing and Analyzing Long-Term Ecological Niche Dynamics." Preprint, bioRxiv, August 7, 2026. <https://doi.org/10.64898/2026.08.06.741224>.
 
 Archived and citable as a set through the [rENM Framework Zenodo Community](https://zenodo.org/communities/renm-framework/records). The complete v0.1.0 software bundle carries its own DOI: [10.5281/zenodo.20799598](https://doi.org/10.5281/zenodo.20799598).
 
@@ -54,23 +54,23 @@ This reproduces the method rather than every number. v0.1.0 seeds no stage of th
 
 ---
 
-## v0.2.0 — in progress, unreleased
+## v0.2.0 — 2026
 
-Work has begun on corrections and improvements to the v0.1.0 codebase, tracked collectively as v0.2.0. This section is a placeholder until a coherent, tagged set of package versions is ready to be released together. Fill in below as each package is tagged.
+Corrections and improvements to the v0.1.0 codebase, released together as Framework v0.2.0. All seven packages are tagged `v0.2.0`. Each package DOI is minted when its GitHub Release is created, and is filled in below at that point.
 
 | Package          | Version | Git tag  | DOI              |
 | ---------------- | ------- | -------- | ---------------- |
-| `rENM`           | TBD     | TBD      | TBD              |
-| `rENM.core`      | TBD     | TBD      | TBD              |
-| `rENM.data`      | TBD     | TBD      | TBD              |
-| `rENM.model`     | TBD     | TBD      | TBD              |
-| `rENM.analysis`  | TBD     | TBD      | TBD              |
-| `rENM.ai`        | TBD     | TBD      | TBD              |
-| `rENM.reports`   | TBD     | TBD      | TBD              |
+| `rENM`           | 0.2.0   | `v0.2.0` | [FILL AT RELEASE] |
+| `rENM.core`      | 0.2.0   | `v0.2.0` | [FILL AT RELEASE] |
+| `rENM.data`      | 0.2.0   | `v0.2.0` | [FILL AT RELEASE] |
+| `rENM.model`     | 0.2.0   | `v0.2.0` | [FILL AT RELEASE] |
+| `rENM.analysis`  | 0.2.0   | `v0.2.0` | [FILL AT RELEASE] |
+| `rENM.ai`        | 0.2.0   | `v0.2.0` | [FILL AT RELEASE] |
+| `rENM.reports`   | 0.2.0   | `v0.2.0` | [FILL AT RELEASE] |
 
-**Datasets:** unchanged. The v0.2.0 code set can run against the v0.1.0 example and extended datasets listed above, and the User Manual's download instructions are unchanged. A dataset version is not expected to track the software version. Being able to run is not the same as reproducing. The published figures come from the v0.1.0 code set with the v0.1.0 datasets, and that pairing is what the preprint and the PLOS One submission describe. It is frozen, it is citable through the Zenodo community, and nothing in this section changes it: to reproduce those figures, install the `v0.1.0` tags and run them against the v0.1.0 data.
+**Datasets:** unchanged. The v0.2.0 code set can run against the v0.1.0 example and extended datasets listed above, and the User Manual's download instructions are unchanged. A dataset version is not expected to track the software version. Being able to run is not the same as reproducing. The published figures come from the v0.1.0 code set with the v0.1.0 datasets, and that pairing is what the preprint describes. It is frozen, it is citable through the Zenodo community, and nothing in this section changes it: to reproduce those figures, install the `v0.1.0` tags and run them against the v0.1.0 data.
 
-**Documentation:** the User Manual is being revised for v0.2.0 and will be tagged in `rENM-documentation` and deposited to Zenodo alongside the release. Until then the v0.1.0 manual remains the published reference and describes v0.1.0 behavior.
+**Documentation:** the User Manual has been revised for v0.2.0. It is tagged in `rENM-documentation` and deposited to Zenodo as a new version of record [10.5281/zenodo.20799331](https://doi.org/10.5281/zenodo.20799331) when the packages are released. The v0.1.0 edition remains the reference for v0.1.0 behavior.
 
 v0.2.0 makes runs reproducible under a fixed seed, standardizes the modeled extent, adds boundary statistics and a report option with no generated prose, and corrects several defects in v0.1.0. Each package's `NEWS.md` gives the detail and the reasoning.
 

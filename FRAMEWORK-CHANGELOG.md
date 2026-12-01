@@ -79,7 +79,7 @@ v0.2.0 makes runs reproducible under a fixed seed, standardizes the modeled exte
 - Run-to-run determinism: a `seed` argument to `rENM()` (default 42), applied to occurrence subsampling, variable screening and model fitting.
 - A buffered extent: the GAP range polygon buffered 250 km, now the default (`find_range_extent()`).
 - Boundary statistics comparing the GAP range interior with the surrounding 250 km ring, with median slopes (`find_boundary_trend_statistics()`).
-- An `ai` argument to `rENM()`: `"claude"` (the default, on `claude-opus-5-5`), `"chatgpt"`, or `NULL` for a report with no generated prose (`assemble_coversheet()`).
+- An `ai` argument to `rENM()`: `NULL` by default, for a report with no generated prose (`assemble_coversheet()`), or `"claude"` (recommended, on `claude-opus-5-5`) or `"chatgpt"` to have a narrative written. The AI step is experimental and billed per run.
 - A REPRODUCIBILITY section on every report, saying which figures vary between seeds, and a methods note in the report appendix.
 - Automated checks on AI narratives, convergence diagnostics for the variable-contribution fits, and a summary of warnings in each run log.
 - `check_species()`, an audit of the species metadata table.

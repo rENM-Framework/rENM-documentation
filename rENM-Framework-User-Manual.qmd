@@ -74,7 +74,7 @@ Finally, from the RStudio **`Run`** drop-down menu, select *Restart R and Run Al
 
 ## Automated scripting
 
-If you prefer not to run an rENM analysis step by step, you can execute the full pipeline from the RStudio console with a single function call. For example: `rENM("CASP")`. The `seed` argument fixes the run's random draws and defaults to 42 (see *Reproducibility* under *Time Series Construction*). The `ai` argument names the provider that writes the opening page, `"claude"` by default, or `NULL` for a plain coversheet (see *GenAI Analysis*). Once the framework is installed and loaded, enter `?rENM` in the RStudio console for details.
+If you prefer not to run an rENM analysis step by step, you can execute the full pipeline from the RStudio console with a single function call. For example: `rENM("CASP")`. The `seed` argument fixes the run's random draws and defaults to 42 (see *Reproducibility* under *Time Series Construction*). The `ai` argument names the provider that writes the opening page. It defaults to `NULL`, which produces a plain coversheet and calls no provider. Set it to `"claude"` or `"chatgpt"` to have a narrative written (see *GenAI Analysis*). Once the framework is installed and loaded, enter `?rENM` in the RStudio console for details.
 
 ## Document rendering options
 
@@ -86,7 +86,7 @@ The rENM Framework versions three things independently: the software, this manua
 
 This manual describes Framework v0.2.0. A Framework version is a specific, tested combination of the seven package versions. Which combination constitutes which version is recorded in `FRAMEWORK-CHANGELOG.md` in the [rENM-documentation](https://github.com/rENM-Framework/rENM-documentation) repository, together with the Zenodo DOI for each component.
 
-Framework v0.1.0 is the version described in the rENM Framework preprint (Appendix A). The v0.1.0 edition of this manual describes it and is archived at [10.5281/zenodo.20799331](https://doi.org/10.5281/zenodo.20799331). This edition describes v0.2.0 and will be archived as a new version of the same record at release: [FILL AT RELEASE: v0.2.0 tag, manual DOI, release date]. Results from the two versions differ in ways the changelog sets out. Two differences are largest: v0.1.0 mapped declines that were easing rather than steepening, and its fixed background count let the growth in eBird records read as a suitability trend.
+Framework v0.1.0 is the version described in the rENM Framework preprint (Appendix A). The v0.1.0 edition of this manual describes it and is archived at [10.5281/zenodo.20799331](https://doi.org/10.5281/zenodo.20799331). This edition describes v0.2.0, which is tagged `v0.2.0` in each of the seven package repositories, and will be archived as a new version of the same record at release: [FILL AT RELEASE: manual DOI, release date]. Results from the two versions differ in ways the changelog sets out. Two differences are largest: v0.1.0 mapped declines that were easing rather than steepening, and its fixed background count let the growth in eBird records read as a suitability trend.
 
 The example and extended datasets are at v0.1.0 and remain current. Framework v0.2.0 runs against them unchanged, and the download instructions below are correct as written. The `v0.1.0` in a dataset filename refers to the dataset's own release line rather than to a software version; the two coincide because both were first published together.
 
@@ -393,11 +393,11 @@ Use `rENM.core::show_variables()` in the RStudio console to display a list of av
 
 ```{r}
 
-# MERRA-2 microclimatic variables — set to NULL to include all
+# MERRA-2 microclimatic variables, set to NULL to include all
 # m2_vars <- c("evpintr", "evpsoil", "prevtot", "qv2m",
 #              "speed", "swgnt", "tautot")
 
-# MERRAclim-2 bioclimatic variables — set to NULL to include all
+# MERRAclim-2 bioclimatic variables, set to NULL to include all
 # mc_vars <- c("bio3", "bio5", "bio8", "bio13",
 #              "bio14", "bio15", "bio18")
 
@@ -414,7 +414,7 @@ Time series construction transforms the prepared occurrence records and environm
 
 ## Reproducibility
 
-Several stages of the analysis draw on a random number generator. Setting a seed fixes those draws and makes a run repeatable. It does not make any figure more reliable: a run at another seed can give noticeably different results. Appendix E gives the details.
+Several stages of the analysis draw on a random number generator. Setting a seed fixes those draws and makes a run repeatable. It does not make any figure more reliable: a run at another seed can give noticeably different results. One figure, the modeled extent, varies slightly between sessions whatever the seed. Appendix E gives the details.
 
 ## Staging occurrence records
 
@@ -680,7 +680,7 @@ rENM.reports::assemble_centroid_trends_page(alpha_code)
 
 This step produces the report's opening page, and there are three ways to do it.
 
-Two use generative AI to write a structured interpretive narrative from the pipeline's quantitative outputs. Anthropic (Claude) and OpenAI (ChatGPT) are both supported and both accept the same assembled data package; the choice affects interpretation style, response time, and per-run cost. Claude is the default in `rENM()`: in a side-by-side test both passed every check, and Claude's narrative was better written, at $1.20 to $1.90 a run against about $0.11 for ChatGPT. This module is experimental.
+Two use generative AI to write a structured interpretive narrative from the pipeline's quantitative outputs. Anthropic (Claude) and OpenAI (ChatGPT) are both supported and both accept the same assembled data package; the choice affects interpretation style, response time, and per-run cost. This module is experimental, requires an API key, and is billed per run, so `rENM()` does not call a provider unless asked: `ai` defaults to `NULL`. Claude is the recommended choice when a narrative is wanted. In side-by-side tests both passed every check, and Claude's narrative was better written. Measured on identical inputs from one CASP run, Claude on `claude-opus-5-5` cost $1.11 to $2.42 over three calls and took 155 to 218 seconds, varying with how many steps the model takes; ChatGPT on `gpt-5.1` cost $0.09 to $0.11 and took about 56 seconds.
 
 The third uses no AI. It produces a plain coversheet carrying the species name, the list of figures included in the report, the framework citation, and a timestamp, leaving the report to consist only of computed results. Skip *Assembling the AI package* and *Submitting to a provider*, and run *Building a coversheet instead*.
 
@@ -716,7 +716,7 @@ Submit the assembled package to your preferred provider. Choose one and comment 
 
 ```{r}
 
-# submit to Anthropic (Claude), the default in rENM()
+# submit to Anthropic (Claude), the recommended provider
 rENM.ai::submit_to_claude(alpha_code)
 
 # submit to OpenAI (ChatGPT)
@@ -1044,9 +1044,8 @@ The buffer ring is the zone between the raw GAP polygon and the 250 km buffered 
 
 Boundary statistics are reported range-wide rather than per state. The ring extends into states holding none of the range, which have no counterpart row in the state-level table, and a statistic computed over a handful of raster cells is unstable between model realizations. The range-wide figures move too. Across seeds, the direction of the contrast between the interior's and the ring's positive shares is more reliable than its size.
 
-A ring percentage near 50 is not a finding of balance. Because the percentage counts area above and below zero, a zone whose slopes hover around zero produces a figure near 50 that carries no signal at all, and it will look as precise as any other. The two median columns are what tell the cases apart. Across the twelve pilot species the ring's median absolute slope ran from 4 to 70 percent of the interior's: Loggerhead Shrike's ring is 20 percent positive at 70 percent of the interior's magnitude, a genuinely declining periphery, while Eastern Meadowlark's is 51 percent positive at a median slope of -3e-07, which over the study window is no change at all. Positivity also falls steadily from the range core to its boundary rather than being uniform inside, so the interior figure is an average over a gradient.
+A ring percentage near 50 is not a finding of balance. Because the percentage counts area above and below zero, a zone whose slopes hover around zero produces a figure near 50 that carries no signal at all, and it will look as precise as any other. The two median columns are what tell the cases apart: a genuinely declining periphery carries a ring median absolute slope of the same order as the interior's, while a flat one carries a median slope near zero. Positivity also falls steadily from the range core to its boundary rather than being uniform inside, so the interior figure is an average over a gradient.
 
-The pilot-species figures above predate two later corrections and will be re-measured when the pilot reports are reissued.
 
 ### Limitations
 
@@ -1072,4 +1071,6 @@ A fixed seed makes a run repeatable. It does not make any individual figure more
 
 Stability differs by figure. The direction of the centroid shift and the contrast between ring and interior are the most stable results. The change trend, hot spot locations and the selected variables vary more, and per-state figures are least stable where trends are weak or a state holds few raster cells. Every report states these limits in its REPRODUCIBILITY section.
 
-Determinism holds within a fixed environment. Two runs with the same seed, on the same machine and the same R and package versions, produce identical output apart from embedded timestamps. Changing the R version, or the versions of the modeling packages underneath `sdm`, can change which draw a given seed produces.
+Determinism holds within a fixed environment. Two runs with the same seed, on the same machine and the same R and package versions, produce identical suitability rasters and trend surfaces, and identical derived figures, apart from embedded timestamps. Changing the R version, or the versions of the modeling packages underneath `sdm`, can change which draw a given seed produces.
+
+One quantity sits outside that guarantee, and the seed has no bearing on it. `find_range_extent()` writes the modeled extent by transforming the buffered GAP polygon from EPSG:5070 to EPSG:4326, which is a datum transformation from NAD83 to WGS84. PROJ offers many candidate operations for it, and which one a session can use depends on the grid-shift files available to that session, including whether PROJ network access is enabled. The best available operation is accurate to about 1.5 m. Two sessions on the same machine can therefore write extents that differ by a fraction of a meter. This is far below the roughly 7.6 km predictor grid, so the cropped predictors and every suitability, trend and hot spot raster are unaffected. Statistics computed against the GAP polygon itself do move, in the fourth significant figure: in one measured pair of runs the range-wide positive share within the GAP range read 70.618 percent and 70.612 percent. Report such figures to the precision that reproduces, not to the precision the output files carry.

@@ -56,17 +56,19 @@ This reproduces the method rather than every number. v0.1.0 seeds no stage of th
 
 ## v0.2.0 — 2026
 
-Corrections and improvements to the v0.1.0 codebase, released together as Framework v0.2.0. All seven packages are tagged `v0.2.0`. Each package DOI is minted when its GitHub Release is created, and is filled in below at that point.
+Corrections and improvements to the v0.1.0 codebase, released together as Framework v0.2.0. All seven packages are tagged `v0.2.0` and were released on 4 December 2026. Each package DOI below was minted by Zenodo when its GitHub Release was created.
 
 | Package          | Version | Git tag  | DOI              |
 | ---------------- | ------- | -------- | ---------------- |
-| `rENM`           | 0.2.0   | `v0.2.0` | [FILL AT RELEASE] |
-| `rENM.core`      | 0.2.0   | `v0.2.0` | [FILL AT RELEASE] |
-| `rENM.data`      | 0.2.0   | `v0.2.0` | [FILL AT RELEASE] |
-| `rENM.model`     | 0.2.0   | `v0.2.0` | [FILL AT RELEASE] |
-| `rENM.analysis`  | 0.2.0   | `v0.2.0` | [FILL AT RELEASE] |
-| `rENM.ai`        | 0.2.0   | `v0.2.0` | [FILL AT RELEASE] |
-| `rENM.reports`   | 0.2.0   | `v0.2.0` | [FILL AT RELEASE] |
+| `rENM`           | 0.2.0   | `v0.2.0` | [10.5281/zenodo.24805596](https://doi.org/10.5281/zenodo.24805596) |
+| `rENM.core`      | 0.2.0   | `v0.2.0` | [10.5281/zenodo.24806918](https://doi.org/10.5281/zenodo.24806918) |
+| `rENM.data`      | 0.2.0   | `v0.2.0` | [10.5281/zenodo.24807451](https://doi.org/10.5281/zenodo.24807451) |
+| `rENM.model`     | 0.2.0   | `v0.2.0` | [10.5281/zenodo.24807676](https://doi.org/10.5281/zenodo.24807676) |
+| `rENM.analysis`  | 0.2.0   | `v0.2.0` | [10.5281/zenodo.24808194](https://doi.org/10.5281/zenodo.24808194) |
+| `rENM.ai`        | 0.2.0   | `v0.2.0` | [10.5281/zenodo.24808736](https://doi.org/10.5281/zenodo.24808736) |
+| `rENM.reports`   | 0.2.0   | `v0.2.0` | [10.5281/zenodo.24808885](https://doi.org/10.5281/zenodo.24808885) |
+
+**Example run:** one run, Cassin's Sparrow, produced by v0.2.0 with the AI narrative written by Claude, together with its framework-generated report. Archived as a new version of the Example Runs record at [10.5281/zenodo.24840958](https://doi.org/10.5281/zenodo.24840958). The v0.1.0 version of that record, holding six runs across three species, stays at [10.5281/zenodo.20762105](https://doi.org/10.5281/zenodo.20762105). Example Reports closed at v0.1.0; from v0.2.0 onward a report is deposited alongside the run that produced it.
 
 **Datasets:** unchanged. The v0.2.0 code set can run against the v0.1.0 example and extended datasets listed above, and the User Manual's download instructions are unchanged. A dataset version is not expected to track the software version. Being able to run is not the same as reproducing. The published figures come from the v0.1.0 code set with the v0.1.0 datasets, and that pairing is what the preprint describes. It is frozen, it is citable through the Zenodo community, and nothing in this section changes it: to reproduce those figures, install the `v0.1.0` tags and run them against the v0.1.0 data.
 

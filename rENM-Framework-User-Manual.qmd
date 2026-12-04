@@ -680,7 +680,7 @@ rENM.reports::assemble_centroid_trends_page(alpha_code)
 
 This step produces the report's opening page, and there are three ways to do it.
 
-Two use generative AI to write a structured interpretive narrative from the pipeline's quantitative outputs. Anthropic (Claude) and OpenAI (ChatGPT) are both supported and both accept the same assembled data package; the choice affects interpretation style, response time, and per-run cost. This module is experimental, requires an API key, and is billed per run, so `rENM()` does not call a provider unless asked: `ai` defaults to `NULL`. Claude is the recommended choice when a narrative is wanted. In side-by-side tests both passed every check, and Claude's narrative was better written. Measured on identical inputs from one CASP run, Claude on `claude-opus-5-5` cost $1.11 to $2.42 over three calls and took 155 to 218 seconds, varying with how many steps the model takes; ChatGPT on `gpt-5.1` cost $0.09 to $0.11 and took about 56 seconds.
+Two use generative AI to write a structured interpretive narrative from the pipeline's quantitative outputs. Anthropic (Claude) and OpenAI (ChatGPT) are both supported and both accept the same assembled data package; the choice affects interpretation style, response time, and per-run cost. This module is experimental, requires an API key, and is billed per run, so `rENM()` does not call a provider unless asked: `ai` defaults to `NULL`. Claude is the recommended choice when a narrative is wanted. In side-by-side tests both passed every check, and Claude's narrative was better written. Measured on identical inputs from one CASP run, Claude on `claude-opus-5-5` cost \$1.11 to \$2.42 over three calls and took 155 to 218 seconds, varying with how many steps the model takes; ChatGPT on `gpt-5.1` cost \$0.09 to \$0.11 and took about 56 seconds.
 
 The third uses no AI. It produces a plain coversheet carrying the species name, the list of figures included in the report, the framework citation, and a timestamp, leaving the report to consist only of computed results. Skip *Assembling the AI package* and *Submitting to a provider*, and run *Building a coversheet instead*.
 
@@ -1045,7 +1045,6 @@ The buffer ring is the zone between the raw GAP polygon and the 250 km buffered 
 Boundary statistics are reported range-wide rather than per state. The ring extends into states holding none of the range, which have no counterpart row in the state-level table, and a statistic computed over a handful of raster cells is unstable between model realizations. The range-wide figures move too. Across seeds, the direction of the contrast between the interior's and the ring's positive shares is more reliable than its size.
 
 A ring percentage near 50 is not a finding of balance. Because the percentage counts area above and below zero, a zone whose slopes hover around zero produces a figure near 50 that carries no signal at all, and it will look as precise as any other. The two median columns are what tell the cases apart: a genuinely declining periphery carries a ring median absolute slope of the same order as the interior's, while a flat one carries a median slope near zero. Positivity also falls steadily from the range core to its boundary rather than being uniform inside, so the interior figure is an average over a gradient.
-
 
 ### Limitations
 

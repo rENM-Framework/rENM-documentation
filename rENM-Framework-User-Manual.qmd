@@ -28,10 +28,6 @@ execute:
 
 {{< pagebreak >}}
 
-::: {.callout-caution appearance="minimal"}
-***Content is subject to ongoing revision and periodic updates ...***
-:::
-
 # Introduction
 
 The rENM Framework is a modular suite of R packages designed to support the development and analysis of retrospective ecological niche models (rENMs). Retrospective ecological niche modeling integrates historical species occurrence records with historical environmental data to reconstruct the spatio-temporal dynamics of species' responses to changing environmental conditions.

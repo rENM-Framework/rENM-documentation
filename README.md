@@ -17,8 +17,11 @@ This repository contains the primary documentation and supporting publications f
 | `rENM-Framework-User-Manual.qmd` | Source document (Quarto Markdown) |
 | `FRAMEWORK-CHANGELOG.md` | Framework-level version history and the DOI set for each release |
 | `publications.bib` | BibTeX bibliography for all framework publications |
+| `RELEASE-RUNBOOK.md` | How a Framework release is cut, step by step |
 
-`main` carries the manual source only. Rendered editions in HTML, PDF, DOCX, and IPYNB are produced at release time and ship with the corresponding tag, alongside the per-package reference manuals. For Framework v0.1.0 they are in the [`v0.1.0` tag](https://github.com/rENM-Framework/rENM-documentation/tree/v0.1.0) and archived at [10.5281/zenodo.20799331](https://doi.org/10.5281/zenodo.20799331).
+Rendered editions in HTML, PDF, DOCX, and IPYNB are produced at release time and committed alongside the source, together with the per-package reference manuals in `reference-manuals/`. `main` carries the current release's editions, and each release tag carries its own. For Framework v0.2.0 they are in the [`v0.2.0` tag](https://github.com/rENM-Framework/rENM-documentation/tree/v0.2.0) and the manual is archived at [10.5281/zenodo.24841960](https://doi.org/10.5281/zenodo.24841960). The v0.1.0 editions are in the [`v0.1.0` tag](https://github.com/rENM-Framework/rENM-documentation/tree/v0.1.0), archived at [10.5281/zenodo.20799331](https://doi.org/10.5281/zenodo.20799331).
+
+`RELEASE-RUNBOOK.md` records how a Framework release is cut, step by step.
 
 ## Publications
 
